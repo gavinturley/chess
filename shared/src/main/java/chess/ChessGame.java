@@ -161,6 +161,7 @@ public class ChessGame {
                 break;
             }
         }
+
         if (!isValid) {
             throw new InvalidMoveException("Not a valid move.");
         }

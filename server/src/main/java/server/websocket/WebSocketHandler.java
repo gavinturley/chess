@@ -101,16 +101,24 @@ public class WebSocketHandler {
         String note = auth.username() + " moved " + command.getMove();
         connections.broadcast(command.getGameID(), command.getAuthToken(), new NotificationMessage(note));
 
-        var opponentColor = myColor == ChessGame.TeamColor.WHITE ? ChessGame.TeamColor.BLACK : ChessGame.TeamColor.WHITE;
+        ChessGame.TeamColor opponentColor;
+        String opponentUsername;
+        if (myColor == ChessGame.TeamColor.WHITE) {
+            opponentColor = ChessGame.TeamColor.BLACK;
+            opponentUsername = game.blackUsername();
+        } else {
+            opponentColor = ChessGame.TeamColor.WHITE;
+            opponentUsername = game.whiteUsername();
+        }
 
         if (game.game().isInCheckmate(opponentColor)) {
             gameOverGames.add(command.getGameID());
-            connections.broadcast(command.getGameID(), null, new NotificationMessage(opponentColor + " is in checkmate. Game over."));
+            connections.broadcast(command.getGameID(), null, new NotificationMessage(opponentUsername + " is in checkmate. Game over."));
         } else if (game.game().isInStalemate(opponentColor)) {
             gameOverGames.add(command.getGameID());
             connections.broadcast(command.getGameID(), null, new NotificationMessage("Stalemate. Game over."));
         } else if (game.game().isInCheck(opponentColor)) {
-            connections.broadcast(command.getGameID(), null, new NotificationMessage(opponentColor + " is in check."));
+            connections.broadcast(command.getGameID(), null, new NotificationMessage(opponentUsername + " is in check."));
         }
     }
 
