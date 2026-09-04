@@ -1,6 +1,5 @@
 # My notes
 
-You can use the following commands to build, test, package, and run your code.
 
 | Command                    | Description                                 |
 |----------------------------|---------------------------------------------|
@@ -18,19 +17,9 @@ You can use the following commands to build, test, package, and run your code.
 `mvn -pl shared install -f pom.xml`
 `mvn -pl server exec:java -f pom.xml`
 
-The Java String class has a bunch of methods that help manipulate strings. Here is a sampling of some of the more commonly used ones.
 
-Method |	Purpose
-length |	Get the length of the string
-charAt |	Get the character at the given index
-startsWith |	Does the string start with the given substring
-indexOf |	Get the index of the given substring
-substring |	Return the substring at the given index
-format |	Create a string from a format template and parameters
-toLowerCase | 	Drop all the character case
-split |	Split the string into an array based on the given substring
-replace |	Replace the substring in the string
+Next steps:
 
-git add notes.md
-git commit -am " "
-git push
+Create a bot to find best move.
+Add functionality to click pieces to move them
+Don't use libraries, rewrite javalin code so its my own.
