@@ -12,3 +12,6 @@ out/
 ### Chess project ###
 server/**/db.properties.DS_Store
 .idea/
+
+### Passwords ###
+server/src/main/resources/db.properties
