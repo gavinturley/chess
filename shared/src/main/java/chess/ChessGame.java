@@ -1,8 +1,6 @@
 package chess;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * A class that can manage a chess game, making moves on a board
@@ -11,20 +9,23 @@ import java.util.Objects;
  * signature of the existing methods.
  */
 public class ChessGame {
+    private final Map<String, Integer> positionCounts = new HashMap<>();
     ChessBoard gameBoard;
-    TeamColor teamTurn;
+    TeamColor colorToMove;
 
     public ChessGame() {
         this.gameBoard = new ChessBoard();
         this.gameBoard.resetBoard();
-        this.teamTurn = TeamColor.WHITE;
+        this.colorToMove = TeamColor.WHITE;
+
+        recordPosition();
     }
 
     /**
      * @return Which team's turn it is
      */
-    public TeamColor getTeamTurn() {
-        return teamTurn;
+    public TeamColor getColorToMove() {
+        return colorToMove;
     }
 
     /**
@@ -32,8 +33,8 @@ public class ChessGame {
      *
      * @param team the team whose turn it is
      */
-    public void setTeamTurn(TeamColor team) {
-        teamTurn = team;
+    public void setColorToMove(TeamColor team) {
+        colorToMove = team;
     }
 
     /**
@@ -52,7 +53,7 @@ public class ChessGame {
      * startPosition
      */
     public Collection<ChessMove> validMoves(ChessPosition startPosition) {
-        // valid if doesn't leave king in check or move king into check
+        // valid if it doesn't leave king in check or move king into check
         if (gameBoard.getPiece(startPosition) == null) {
             return null;
         }
@@ -168,7 +169,7 @@ public class ChessGame {
 
         ChessPiece movingPiece = gameBoard.getPiece(move.getStartPosition());
         ChessGame.TeamColor pieceColor = gameBoard.getPiece(move.getStartPosition()).getTeamColor();
-        if (teamTurn != pieceColor) {
+        if (colorToMove != pieceColor) {
             throw new InvalidMoveException("Not your turn");
         }
 
@@ -214,7 +215,8 @@ public class ChessGame {
         }
 
         setBoard(newBoard);
-        setTeamTurn(teamTurn == TeamColor.WHITE ? TeamColor.BLACK : TeamColor.WHITE);
+        recordPosition();
+        setColorToMove(colorToMove == TeamColor.WHITE ? TeamColor.BLACK : TeamColor.WHITE);
     }
 
     private void updateCastlingAllowance(ChessMove move, ChessPiece movingPiece){
@@ -355,11 +357,21 @@ public class ChessGame {
             return false;
         }
         ChessGame chessGame = (ChessGame) object;
-        return Objects.equals(gameBoard, chessGame.gameBoard) && teamTurn == chessGame.teamTurn;
+        return Objects.equals(gameBoard, chessGame.gameBoard) && colorToMove == chessGame.colorToMove;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(gameBoard, teamTurn);
+        return Objects.hash(gameBoard, colorToMove);
+    }
+
+    private void recordPosition(){
+        String key = getBoard().getPositionKey(colorToMove);
+        positionCounts.merge(key, 1, Integer::sum);
+    }
+
+    public boolean isThreeFoldRepetition(){
+        String key = getBoard().getPositionKey(colorToMove);
+        return positionCounts.getOrDefault(key, 0) >= 3;
     }
 }

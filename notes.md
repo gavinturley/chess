@@ -18,8 +18,16 @@
 `mvn -pl server exec:java -f pom.xml`
 
 
+<<<<<<< HEAD
 Next steps:
 
 Create a bot to find best move.
 Add functionality to click pieces to move them
 Don't use libraries, rewrite javalin code so its my own.
+=======
+
+
+Things to do:
+add logic that lets the user offer a draw
+look through claude code and add that
+>>>>>>> ca60826 (Add threefold repetition and chess clock)

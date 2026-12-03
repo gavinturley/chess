@@ -83,7 +83,7 @@ public class WebSocketHandler {
         }
 
         var myColor = isWhite ? ChessGame.TeamColor.WHITE : ChessGame.TeamColor.BLACK;
-        if (game.game().getTeamTurn() != myColor) {
+        if (game.game().getColorToMove() != myColor) {
             context.send(gson.toJson(new ErrorMessage("Error: not your turn")));
             return;
         }
@@ -111,12 +111,16 @@ public class WebSocketHandler {
             opponentUsername = game.whiteUsername();
         }
 
+
         if (game.game().isInCheckmate(opponentColor)) {
             gameOverGames.add(command.getGameID());
             connections.broadcast(command.getGameID(), null, new NotificationMessage(opponentUsername + " is in checkmate. Game over."));
         } else if (game.game().isInStalemate(opponentColor)) {
             gameOverGames.add(command.getGameID());
             connections.broadcast(command.getGameID(), null, new NotificationMessage("Stalemate. Game over."));
+        } else if (game.game().isThreeFoldRepetition()) {
+            gameOverGames.add(command.getGameID());
+            connections.broadcast(command.getGameID(), null, new NotificationMessage("Draw by threefold repetition. Game over."));
         } else if (game.game().isInCheck(opponentColor)) {
             connections.broadcast(command.getGameID(), null, new NotificationMessage(opponentUsername + " is in check."));
         }

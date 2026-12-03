@@ -1,6 +1,8 @@
 package chess;
 
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 //done
@@ -144,5 +146,39 @@ public class ChessBoard {
         this.blackQueenSideCastle = true;
         this.whiteKingSideCastle = true;
         this.whiteQueenSideCastle = true;
+    }
+
+    public String getPositionKey(ChessGame.TeamColor colorToMove) {
+        StringBuilder stringBuilder = new StringBuilder();
+
+        for (int row = 0; row < 8; row++){
+            for (int col = 0; col < 8; col++){
+                ChessPosition position = new ChessPosition(row, col);
+                ChessPiece piece = chessBoard.getPiece(position);
+
+                if (piece == null){
+                    stringBuilder.append('.');
+                } else {
+                    char pieceType = switch (piece.getPieceType()) {
+                        case KING -> 'k';
+                        case QUEEN -> 'q';
+                        case ROOK -> 'r';
+                        case KNIGHT -> 'h';
+                        case BISHOP -> 'b';
+                        case PAWN -> 'p';
+                    };
+                    stringBuilder.append(piece.getTeamColor() == ChessGame.TeamColor.WHITE ? Character.toUpperCase(pieceType) : pieceType);
+                }
+            }
+        }
+
+        stringBuilder.append('|').append(colorToMove);
+        stringBuilder.append('|').append(whiteKingSideCastle ? 'K' : '-');
+        stringBuilder.append(whiteQueenSideCastle ? 'Q' : '-');
+        stringBuilder.append(blackKingSideCastle ? 'k' : '-');
+        stringBuilder.append(blackQueenSideCastle ? 'q' : '-');
+        stringBuilder.append('|').append(enPassantTarget == null ? "-" : enPassantTarget.toString());
+
+        return stringBuilder.toString();
     }
 }

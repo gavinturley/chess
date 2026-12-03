@@ -4,7 +4,6 @@ import chess.ChessGame;
 import dataaccess.*;
 import model.AuthData;
 import model.GameData;
-import org.jetbrains.annotations.NotNull;
 import server.*;
 import java.util.Collection;
 import service.ServiceHelp;
@@ -55,7 +54,6 @@ public class GameService {
         gameDAO.updateGame(updated);
     }
 
-    @NotNull
     private static GameData getGameData(JoinGameRequest request, GameData game, AuthData auth) throws AlreadyTakenException {
         GameData updated;
         if (request.playerColor().equalsIgnoreCase("WHITE")) {

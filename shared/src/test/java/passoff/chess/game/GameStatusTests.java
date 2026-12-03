@@ -25,7 +25,7 @@ public class GameStatusTests {
         var game = new ChessGame();
         var expectedBoard = TestUtilities.defaultBoard();
         Assertions.assertEquals(expectedBoard, game.getBoard(), "Incorrect starting board");
-        Assertions.assertEquals(ChessGame.TeamColor.WHITE, game.getTeamTurn(), "Incorrect starting team turn");
+        Assertions.assertEquals(ChessGame.TeamColor.WHITE, game.getColorToMove(), "Incorrect starting team turn");
     }
 
     @Test
@@ -33,7 +33,7 @@ public class GameStatusTests {
     public void noGameStatuses() {
         var game = new ChessGame();
         game.setBoard(TestUtilities.defaultBoard());
-        game.setTeamTurn(ChessGame.TeamColor.WHITE);
+        game.setColorToMove(ChessGame.TeamColor.WHITE);
 
         Assertions.assertFalse(game.isInCheck(ChessGame.TeamColor.BLACK), INCORRECT_BLACK_CHECK);
         Assertions.assertFalse(game.isInCheck(ChessGame.TeamColor.WHITE), INCORRECT_WHITE_CHECK);
@@ -99,7 +99,7 @@ public class GameStatusTests {
                 | | | | |n| | | |
                 | | | | | | | | |
                 """));
-        game.setTeamTurn(ChessGame.TeamColor.WHITE);
+        game.setColorToMove(ChessGame.TeamColor.WHITE);
 
         Assertions.assertTrue(game.isInCheckmate(ChessGame.TeamColor.WHITE), MISSING_WHITE_CHECKMATE);
         Assertions.assertFalse(game.isInCheckmate(ChessGame.TeamColor.BLACK), INCORRECT_BLACK_CHECKMATE);
@@ -120,7 +120,7 @@ public class GameStatusTests {
                 | | | | | | | | |
                 | | | |K| | | | |
                 """));
-        game.setTeamTurn(ChessGame.TeamColor.BLACK);
+        game.setColorToMove(ChessGame.TeamColor.BLACK);
 
         Assertions.assertTrue(game.isInCheckmate(ChessGame.TeamColor.BLACK), MISSING_BLACK_CHECKMATE);
         Assertions.assertFalse(game.isInCheckmate(ChessGame.TeamColor.WHITE), INCORRECT_WHITE_CHECKMATE);
@@ -142,7 +142,7 @@ public class GameStatusTests {
                 | | | | |n| | | |
                 |K| | | | | | | |
                 """));
-        game.setTeamTurn(ChessGame.TeamColor.BLACK);
+        game.setColorToMove(ChessGame.TeamColor.BLACK);
 
         Assertions.assertFalse(game.isInCheckmate(ChessGame.TeamColor.BLACK), INCORRECT_BLACK_CHECKMATE);
         Assertions.assertFalse(game.isInCheckmate(ChessGame.TeamColor.WHITE), INCORRECT_WHITE_CHECKMATE);
@@ -164,7 +164,7 @@ public class GameStatusTests {
                 | | | | |n| | | |
                 |K| | | | | |R| |
                 """));
-        game.setTeamTurn(ChessGame.TeamColor.BLACK);
+        game.setColorToMove(ChessGame.TeamColor.BLACK);
 
         Assertions.assertTrue(game.isInCheckmate(ChessGame.TeamColor.BLACK), MISSING_BLACK_CHECKMATE);
         Assertions.assertFalse(game.isInCheckmate(ChessGame.TeamColor.WHITE), INCORRECT_WHITE_CHECKMATE);
@@ -186,7 +186,7 @@ public class GameStatusTests {
                 | | | | | | | | |
                 |K| | | | | | |R|
                 """));
-        game.setTeamTurn(ChessGame.TeamColor.BLACK);
+        game.setColorToMove(ChessGame.TeamColor.BLACK);
 
         Assertions.assertTrue(game.isInCheckmate(ChessGame.TeamColor.BLACK), MISSING_BLACK_CHECKMATE);
         Assertions.assertFalse(game.isInCheckmate(ChessGame.TeamColor.WHITE), INCORRECT_WHITE_CHECKMATE);
@@ -207,7 +207,7 @@ public class GameStatusTests {
                 | | | | | | | | |
                 | | | | |b| | | |
                 """));
-        game.setTeamTurn(ChessGame.TeamColor.WHITE);
+        game.setColorToMove(ChessGame.TeamColor.WHITE);
 
         Assertions.assertTrue(game.isInStalemate(ChessGame.TeamColor.WHITE), MISSING_WHITE_STALEMATE);
         Assertions.assertFalse(game.isInStalemate(ChessGame.TeamColor.BLACK), INCORRECT_BLACK_STALEMATE);
@@ -227,7 +227,7 @@ public class GameStatusTests {
                 | | | | | | | |r|
                 |K| | | | | |r| |
                 """));
-        game.setTeamTurn(ChessGame.TeamColor.WHITE);
+        game.setColorToMove(ChessGame.TeamColor.WHITE);
 
         Assertions.assertFalse(game.isInStalemate(ChessGame.TeamColor.WHITE), INCORRECT_WHITE_STALEMATE);
         Assertions.assertFalse(game.isInStalemate(ChessGame.TeamColor.BLACK), INCORRECT_BLACK_STALEMATE);

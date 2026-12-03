@@ -16,7 +16,7 @@ public class MakeMoveTests {
     @BeforeEach
     public void setUp() {
         game = new ChessGame();
-        game.setTeamTurn(ChessGame.TeamColor.WHITE);
+        game.setColorToMove(ChessGame.TeamColor.WHITE);
         game.setBoard(TestUtilities.defaultBoard());
     }
 
@@ -33,7 +33,7 @@ public class MakeMoveTests {
                 | | | | | | | | |
                 | |K| | | | | | |
                 """));
-        game.setTeamTurn(ChessGame.TeamColor.WHITE);
+        game.setColorToMove(ChessGame.TeamColor.WHITE);
 
         var kingStartPosition = new ChessPosition(1, 2);
         var kingEndPosition = new ChessPosition(1, 1);
@@ -64,7 +64,7 @@ public class MakeMoveTests {
                 | | | | | | | | |
                 |K| |k| | | | | |
                 """));
-        game.setTeamTurn(ChessGame.TeamColor.BLACK);
+        game.setColorToMove(ChessGame.TeamColor.BLACK);
 
         var queenStartPosition = new ChessPosition(6, 7);
         var queenEndPosition = new ChessPosition(1, 2);
@@ -95,7 +95,7 @@ public class MakeMoveTests {
                 | | | | | | | | |
                 |K| | | | | | | |
                 """));
-        game.setTeamTurn(ChessGame.TeamColor.WHITE);
+        game.setColorToMove(ChessGame.TeamColor.WHITE);
 
         var rookStartPosition = new ChessPosition(3, 8);
         var rookEndPosition = new ChessPosition(7, 8);
@@ -126,7 +126,7 @@ public class MakeMoveTests {
                 | | | | | | | |P|
                 | | | | |K| | | |
                 """));
-        game.setTeamTurn(ChessGame.TeamColor.BLACK);
+        game.setColorToMove(ChessGame.TeamColor.BLACK);
 
         var knightStartPosition = new ChessPosition(6, 3);
         var knightEndPosition = new ChessPosition(4, 4);
@@ -157,7 +157,7 @@ public class MakeMoveTests {
                 | | | | | | | | |
                 | | |B| |K| | | |
                 """));
-        game.setTeamTurn(ChessGame.TeamColor.WHITE);
+        game.setColorToMove(ChessGame.TeamColor.WHITE);
 
         var bishopStartPosition = new ChessPosition(1, 3);
         var bishopEndPosition = new ChessPosition(6, 8);
@@ -188,7 +188,7 @@ public class MakeMoveTests {
                 | | | | | | |P| |
                 | | | | | | |K| |
                 """));
-        game.setTeamTurn(ChessGame.TeamColor.BLACK);
+        game.setColorToMove(ChessGame.TeamColor.BLACK);
 
         var pawnStartPosition = new ChessPosition(7, 2);
         var pawnEndPosition = new ChessPosition(6, 2);
@@ -212,10 +212,10 @@ public class MakeMoveTests {
         String failureMessage = "Team color not changed after move made";
 
         game.makeMove(new ChessMove(new ChessPosition(2, 5), new ChessPosition(4, 5), null));
-        Assertions.assertEquals(ChessGame.TeamColor.BLACK, game.getTeamTurn(), failureMessage);
+        Assertions.assertEquals(ChessGame.TeamColor.BLACK, game.getColorToMove(), failureMessage);
 
         game.makeMove(new ChessMove(new ChessPosition(7, 5), new ChessPosition(5, 5), null));
-        Assertions.assertEquals(ChessGame.TeamColor.WHITE, game.getTeamTurn(), failureMessage);
+        Assertions.assertEquals(ChessGame.TeamColor.WHITE, game.getColorToMove(), failureMessage);
     }
 
     @Test
@@ -373,7 +373,7 @@ public class MakeMoveTests {
 
 
         //Black take + promotion
-        game.setTeamTurn(ChessGame.TeamColor.BLACK);
+        game.setColorToMove(ChessGame.TeamColor.BLACK);
         ChessMove blackPromotion = new ChessMove(new ChessPosition(2, 5), new ChessPosition(1, 6), promotionType);
         game.makeMove(blackPromotion);
 
